@@ -1,4 +1,4 @@
-import { ObjectStatus } from "./ObjectStatus.js";
+import { ObjectStatus } from "../../core/ObjectStatus.js";
 
 export interface Metadata {
   id: string;
