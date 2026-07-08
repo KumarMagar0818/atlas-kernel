@@ -1,5 +1,5 @@
 import { Entity } from "../../core/Entity.js";
-import { Workflow } from "../workflow/Workflow.js";
+import { WorkflowId } from "../workflow/WorkFlowId.js";
 import { CapabilityName } from "./CapabilityName.js";
 import { CapabilityProps } from "./CapabilityProps.js";
 
@@ -12,7 +12,7 @@ export class Capability extends Entity {
   private _name: CapabilityName;
   private _description?: string;
 
-  private readonly _workflows: Workflow[];
+  private readonly _workflowIds: WorkflowId[];
 
   // ==========================
   // Construction
@@ -24,7 +24,7 @@ export class Capability extends Entity {
     this._name = props.name;
     this._description = props.description;
 
-    this._workflows = props.workflows ?? [];
+    this._workflowIds = props.workflowIds ?? [];
   }
 
   public static create(props: CapabilityProps): Capability {
@@ -43,8 +43,8 @@ export class Capability extends Entity {
     return this._description;
   }
 
-  public get workflows(): readonly Workflow[] {
-    return this._workflows;
+  public get workflowIds(): readonly WorkflowId[] {
+    return this._workflowIds;
   }
 
   // ==========================
@@ -59,25 +59,17 @@ export class Capability extends Entity {
     this._description = description;
   }
 
-  public addWorkflow(workflow: Workflow): void {
-    const exists = this._workflows.some(
-      w => w.workflowId.toString() === workflow.workflowId.toString()
-    );
-
-    if (exists) {
-      throw new Error("Workflow already exists in this Capability.");
-    }
-
-    this._workflows.push(workflow);
+  public addWorkflow(id: WorkflowId): void {
+    this._workflowIds.push(id);
   }
 
-  public removeWorkflow(workflow: Workflow): void {
-    const index = this._workflows.findIndex(
-      w => w.workflowId.toString() === workflow.workflowId.toString()
+  public removeWorkflow(id: WorkflowId): void {
+    const index = this._workflowIds.findIndex(
+      workflowId => workflowId === id
     );
 
     if (index >= 0) {
-      this._workflows.splice(index, 1);
+      this._workflowIds.splice(index, 1);
     }
   }
 }
