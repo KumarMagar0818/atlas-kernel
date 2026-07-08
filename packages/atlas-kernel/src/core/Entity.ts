@@ -1,4 +1,4 @@
-import { Metadata } from "./Metadata.js";
+import { Metadata } from "./Metadata.js"; 
 import { ObjectStatus } from "./ObjectStatus.js";
 
 export abstract class Entity {
