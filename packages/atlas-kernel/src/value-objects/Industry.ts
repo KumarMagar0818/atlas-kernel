@@ -3,7 +3,7 @@ import { IndustryType } from "./IndustryType.js";
 
 interface IndustryProps {
   value: IndustryType;
-}
+} 
 
 export class Industry extends ValueObject<IndustryProps> {
   private constructor(props: IndustryProps) {

@@ -1,0 +1,17 @@
+{
+    "extends": "./tsconfig.base.json",
+
+    "compilerOptions": {
+        "rootDir": "./packages/atlas-kernel",
+        "outDir": "./dist-test"
+    },
+
+    "include": [
+        "packages/atlas-kernel/src/**/*.ts",
+        "packages/atlas-kernel/tests/**/*.ts"
+    ],
+
+    "exclude": [
+        "node_modules"
+    ]
+}

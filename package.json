@@ -2,14 +2,21 @@
   "name": "atlas-kernel",
   "version": "0.1.0",
   "type": "module",
-
   "scripts": {
-    "build": "tsc",
-    "check": "tsc --noEmit",
-    "clean": "rimraf dist"
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.build.json --noEmit",
+    "check:test": "tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
-
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "@types/node": "^26.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
+  },
+  "dependencies": {
+    "crypto-randomuuid": "^1.0.0"
   }
 }
