@@ -42,4 +42,5 @@ export abstract class AggregateRoot extends Entity {
   public clearDomainEvents(): void {
     this.domainEvents.length = 0;
   }
+  
 }

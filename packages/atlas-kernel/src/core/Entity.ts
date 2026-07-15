@@ -1,26 +1,32 @@
-import { Metadata } from "./Metadata.js"; 
-import { ObjectStatus } from "./ObjectStatus.js";
+import { Metadata } from "./Metadata.js";
 
+/**
+ * Base class for all domain entities.
+ *
+ * Every Entity owns immutable metadata that describes
+ * lifecycle information such as version, timestamps,
+ * status and audit information.
+ */
 export abstract class Entity {
-  public readonly id: string;
-  public status: ObjectStatus;  
-  public version: number;
-
-  public createdAt: Date;
-  public updatedAt: Date;
-
-  public createdBy: string;
-  public updatedBy: string;
+  protected readonly _metadata: Metadata;
 
   protected constructor(metadata: Metadata) {
-    this.id = metadata.id;
-    this.status = metadata.status;
-    this.version = metadata.version;
+    this._metadata = metadata;
+  }
 
-    this.createdAt = metadata.createdAt;
-    this.updatedAt = metadata.updatedAt;
+  /**
+   * Entity metadata.
+   */
+  public get metadata(): Metadata {
+    return this._metadata;
+  }
 
-    this.createdBy = metadata.createdBy;
-    this.updatedBy = metadata.updatedBy;
+  /**
+   * Entity identity.
+   * Subclasses should override if they expose
+   * a strongly typed identifier.
+   */
+  public get id(): string {
+    return this._metadata.id;
   }
 }
