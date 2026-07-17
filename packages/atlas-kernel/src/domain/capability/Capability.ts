@@ -1,5 +1,8 @@
 import { Entity } from "../../core/Entity.js";
+
 import { WorkflowId } from "../workflow/WorkFlowId.js";
+
+import { CapabilityId } from "./CapabilityId.js";
 import { CapabilityName } from "./CapabilityName.js";
 import { CapabilityProps } from "./CapabilityProps.js";
 
@@ -9,7 +12,10 @@ export class Capability extends Entity {
   // State
   // ==========================
 
+  private readonly _capabilityId: CapabilityId;
+
   private _name: CapabilityName;
+
   private _description?: string;
 
   private readonly _workflowIds: WorkflowId[];
@@ -20,6 +26,8 @@ export class Capability extends Entity {
 
   private constructor(props: CapabilityProps) {
     super(props.metadata);
+
+    this._capabilityId = props.id;
 
     this._name = props.name;
     this._description = props.description;
@@ -34,6 +42,10 @@ export class Capability extends Entity {
   // ==========================
   // Getters
   // ==========================
+
+  public get capabilityId(): CapabilityId {
+    return this._capabilityId;
+  }
 
   public get name(): CapabilityName {
     return this._name;
@@ -65,7 +77,7 @@ export class Capability extends Entity {
 
   public removeWorkflow(id: WorkflowId): void {
     const index = this._workflowIds.findIndex(
-      workflowId => workflowId === id
+      workflowId => workflowId.equals(id)
     );
 
     if (index >= 0) {
